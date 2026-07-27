@@ -34,6 +34,7 @@ export function SiteFooter() {
               ["/gallery", "Gallery"],
               ["/news", "News"],
               ["/contact", "Contact"],
+              ["/login", "Members' login"],
             ].map(([href, label]) => (
               <li key={href}>
                 <Link className="hover:text-moon" href={href}>
