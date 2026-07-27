@@ -27,7 +27,7 @@ with the seriousness of a real institution's public face.
    markers for unfilled real-world facts. Never hardcode facts inside pages.
 6. Run `npm run build` and make sure it passes before considering any task done.
 
-## Current state (Phases 1–3 complete)
+## Current state (Phases 1–4 complete)
 
 - Live at: https://sri-ramakrishna-students-home.vercel.app (Vercel,
   auto-deploys from `main` of the GitHub repo)
@@ -44,11 +44,19 @@ with the seriousness of a real institution's public face.
   `src/lib/supabase-server.ts` / `supabase-browser.ts` / `auth.ts` / `types.ts`.
   Logins link to profiles **by email** via DB triggers — invites happen from
   the Supabase dashboard, so the service_role key is never needed.
+- **Turn List (Phase 4):** `/app/turns` (today + week, own turn highlighted,
+  mark-own-done), `/app/turns/history` (fairness table + 30 days),
+  `/app/turns/types` and `/app/turns/allot` (TLP/admin only: weighted-random
+  fair draft, manual adjust, publish, swap, remove). Dashboard shows today's
+  turns live. Query helpers in `src/lib/turns.ts`.
 - DB: `supabase/schema.sql` (Phase 2: `admission_applications`, `enquiries`;
   RLS anon INSERT only) + `supabase/phase3.sql` (Phase 3: `profiles`,
   `post_assignments` with `post_type` enum, `announcements`; security-definer
-  helpers `is_member()`/`has_post()`/`is_admin()`; strict RLS). Migrations are
-  append-only: never edit an applied file, add `phase4.sql` etc.
+  helpers `is_member()`/`has_post()`/`is_admin()`; strict RLS) +
+  `supabase/phase4.sql` (Phase 4: `turn_types`, `turn_assignments`;
+  `can_manage_turns()`; members may update only their own row and a trigger
+  restricts that to `status`). Migrations are append-only: never edit an
+  applied file, add `phase5.sql` etc.
 - Admin rights follow the `admin` **post** (assigned per academic year, e.g.
   "2026-27" — helper `academicYear()` in `src/lib/types.ts`).
 - Env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
@@ -93,18 +101,16 @@ Tokens in `tailwind.config.ts`:
 
 ## Roadmap — build in this order, one phase per instruction
 
-- **Phase 4 (next):** Turn List module — TLP defines turn types, fair random
-  daily allotment with manual override, everyone sees today's turns, history.
-- **Phase 5:** Registers — donated items / food store / veg / office; entries
-  audit who/when; monthly summaries; CSV export; low-stock flags.
+- **Phase 5 (next):** Registers — donated items / food store / veg / office;
+  entries audit who/when; monthly summaries; CSV export; low-stock flags.
 - **Phase 6:** Scholarship module + admissions review pipeline (status board,
   interview dates, remarks, committee role, PDF export, one-click convert
   selected applicant → member profile).
 - **Phase 7:** polish, backups, handover docs for next year's post-holders.
 
-Database tables for phases 4–6 are sketched in `SRSH_Website_Blueprint.md`
+Database tables for phases 5–6 are sketched in `SRSH_Website_Blueprint.md`
 §7 — follow that schema outline, add migrations as new files in `supabase/`
-(never edit applied migrations retroactively; append `phase4.sql` etc.).
+(never edit applied migrations retroactively; append `phase5.sql` etc.).
 
 ## Working style
 
