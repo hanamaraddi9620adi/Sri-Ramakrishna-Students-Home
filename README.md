@@ -59,6 +59,22 @@ politely tell visitors to contact the office instead.
 Never put the `service_role` key anywhere in this project — the anon key is
 the only one the website needs.
 
+### Phase 3: the members' area
+
+After the base setup above, run `supabase/phase3.sql` the same way (SQL
+Editor → paste → Run, with nothing selected). It creates member profiles,
+yearly post assignments, announcements, and the security rules for the
+logged-in area at `/app`.
+
+- Sign in at `/login`. There is **no public signup**: the admin creates a
+  member's profile in `/app/members`, then invites the same email in
+  Supabase → **Authentication → Users → Invite user**. The login links to
+  the profile automatically.
+- Turn OFF public signups in Supabase → Authentication → Sign In / Up →
+  disable "Allow new users to sign up" (invites still work).
+- Admin rights follow the **post**: assign the `Website admin` post for the
+  new academic year during handover — no code change.
+
 ---
 
 ## Editing content (important — read this)
@@ -130,7 +146,7 @@ Accessibility built in: skip link, keyboard focus rings, semantic landmarks,
 - [x] **Phase 1** — public site: Home, About & History, Life at the Home
 - [x] **Phase 2** — Admissions (info + online application form), Donate (bank
       details + UPI QR), Gallery, News, Contact · Supabase (PostgreSQL) connected
-- [ ] **Phase 3** — login, roles (posts), member profiles, dashboard, announcements
+- [x] **Phase 3** — login, roles (posts), member profiles, dashboard, announcements
 - [ ] **Phase 4** — Turn List module (TLP)
 - [ ] **Phase 5** — Registers (donated items, food store, veg, office)
 - [ ] **Phase 6** — Scholarship section + admission review pipeline for the committee
