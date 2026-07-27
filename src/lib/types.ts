@@ -93,6 +93,43 @@ export type TurnAssignment = {
   updated_at: string;
 };
 
+export type RegisterSlug = "donated" | "store" | "veg" | "office";
+
+export type Register = {
+  id: string;
+  slug: RegisterSlug;
+  name: string;
+  managed_by_post: Post;
+};
+
+export type RegisterItem = {
+  id: string;
+  register_id: string;
+  item_name: string;
+  unit: string;
+  current_qty: number;
+  low_stock_at: number | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type RegisterEntry = {
+  id: string;
+  item_id: string;
+  type: "in" | "out";
+  qty: number;
+  donor_name: string | null;
+  notes: string | null;
+  entered_by: string | null;
+  entry_date: string;
+  created_at: string;
+};
+
+/** Is an item at or below its low-stock threshold? */
+export function isLowStock(item: Pick<RegisterItem, "current_qty" | "low_stock_at">): boolean {
+  return item.low_stock_at !== null && Number(item.current_qty) <= Number(item.low_stock_at);
+}
+
 /** Today's date as the DB stores turn dates: "YYYY-MM-DD" in IST. */
 export function turnDate(date: Date = new Date()): string {
   // en-CA formats as YYYY-MM-DD; the Home lives in IST.
