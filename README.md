@@ -74,6 +74,10 @@ logged-in area at `/app`.
   disable "Allow new users to sign up" (invites still work).
 - Admin rights follow the **post**: assign the `Website admin` post for the
   new academic year during handover — no code change.
+- **First admin (or emergency handover):** create the login in
+  Authentication → Users → Add user, then edit the three values at the top
+  of `supabase/bootstrap-admin.sql` and run it in the SQL Editor. It is
+  safe to run repeatedly — every step skips itself if already done.
 
 ---
 
