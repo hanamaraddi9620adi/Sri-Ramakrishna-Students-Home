@@ -131,3 +131,94 @@ export const courses = [
   "BCA",
   "Other degree & diploma paths",
 ];
+
+/* ── Phase 2 content ──────────────────────────────────────────── */
+
+export const admissions = {
+  eligibility: [
+    "A strong academic record — merit is the first door into the Home.",
+    "Genuine economic need — the Home exists for students whose families cannot afford Bengaluru.",
+    "Admission to (or studying in) a recognised college in Bengaluru — engineering, MBA, MCA, BCA or another path.",
+    "Willingness to live the Home's way: the morning and evening prayers, the turns, and the shared responsibility.",
+  ],
+  process: [
+    {
+      step: "Apply",
+      text: "Fill the application form below. It reaches the Home's office directly.",
+    },
+    {
+      step: "Committee review",
+      text: "The management committee examines every application on merit and need, and shortlists candidates.",
+    },
+    {
+      step: "Interview",
+      text: "Shortlisted applicants are called to the Home for an interview with the committee.",
+    },
+    {
+      step: "Selection",
+      text: "Selected students are informed and welcomed into the Home. Boarding and lodging are completely free.",
+    },
+  ],
+  documents: [
+    "Marks cards of the last examination passed",
+    "Proof of college admission",
+    "Family income certificate",
+    "Aadhaar or other identity proof",
+    "Two passport-size photographs",
+  ],
+  note: "Bring original documents to the interview. Submitting an application does not guarantee admission — seats are limited and the committee's decision is final.",
+};
+
+export const donate = {
+  intro:
+    "For over a century the Home has charged its residents nothing. Every meal served and every bed kept has been paid for by people who believe a poor student's education is worth protecting. That circle of givers is what keeps the Home alive.",
+  /** [EDIT] every field below with the trust's official details from the management. */
+  bank: {
+    accountName: "[EDIT] Account name as per bank records",
+    bankName: "[EDIT] Bank & branch",
+    accountNumber: "[EDIT] Account number",
+    ifsc: "[EDIT] IFSC code",
+    upiId: "[EDIT] UPI ID (e.g. home@bank)",
+  },
+  /** Set true once the real details above are filled, to show the bank block publicly. */
+  detailsReady: false,
+  inKind: [
+    "Rice, dal and provisions for the kitchen",
+    "Vegetables and groceries",
+    "Books and study materials",
+    "Cots, mattresses and daily-use items",
+    "Sponsoring a student's annual stay",
+  ],
+  receiptsNote:
+    "[EDIT] Add the management's official line on donation receipts / 80G exemption here.",
+};
+
+/** Gallery albums. Add images to /public/gallery/<album-folder>/ and list them here. */
+export const galleryAlbums = [
+  {
+    title: "The Home",
+    description: "The building, the prayer hall, the dining hall and the rooms.",
+    photos: [] as { src: string; alt: string }[],
+  },
+  {
+    title: "Daily life",
+    description: "Prayers, meals, study hours and the day's turns.",
+    photos: [] as { src: string; alt: string }[],
+  },
+  {
+    title: "Events & festivals",
+    description: "Celebrations, anniversaries and gatherings through the year.",
+    photos: [] as { src: string; alt: string }[],
+  },
+];
+
+/** News & announcements. Newest first. Move to the database in Phase 3. */
+export const news = [
+  {
+    date: "2026",
+    title: "The Home's website goes live",
+    text: "After more than a century of service, Sri Ramakrishna Students Home now has its own home on the web — built by one of its residents. Admissions information, the Home's story and ways to support us are now available here.",
+  },
+  // Add new items above this line:
+  // { date: "2026-08-01", title: "…", text: "…" },
+];

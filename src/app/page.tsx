@@ -32,10 +32,10 @@ export default function HomePage() {
                 Our story since {site.founded}
               </Link>
               <Link
-                href="/life"
+                href="/admissions"
                 className="rounded-md border border-night-line px-6 py-3 font-ui text-sm font-semibold text-moon transition-colors hover:border-ochre/60 hover:text-ochre"
               >
-                Life at the Home
+                Seek admission
               </Link>
             </div>
           </div>
@@ -172,13 +172,18 @@ export default function HomePage() {
             </h2>
             <p className="mx-auto mt-5 max-w-prose2 text-lg font-light leading-relaxed text-ink-soft">
               Every meal, every bed and every register in the Home is sustained by
-              donors and old boys. A full Donations page &mdash; with bank details and
-              UPI &mdash; is coming in the next phase of this website. Until then, the
-              office will gladly help you contribute.
+              donors and old boys — in money and in kind, from a bag of rice to a
+              student&rsquo;s whole year. If the Home&rsquo;s work speaks to you,
+              there is a place for you in that circle.
             </p>
-            <p className="label mt-8 text-ink-soft">
-              Contact the office · {site.contact.phone} · {site.contact.email}
-            </p>
+            <div className="mt-8">
+              <Link
+                href="/donate"
+                className="rounded-md bg-ochre px-6 py-3 font-ui text-sm font-semibold text-night transition-colors hover:bg-[#e9a640]"
+              >
+                Ways to give
+              </Link>
+            </div>
           </div>
         </Reveal>
       </section>

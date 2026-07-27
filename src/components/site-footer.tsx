@@ -25,20 +25,22 @@ export function SiteFooter() {
 
         <div>
           <p className="label text-ochre">On this site</p>
-          <ul className="mt-4 space-y-2 text-sm text-moon/80">
-            <li>
-              <Link className="hover:text-moon" href="/about">
-                About & History
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-moon" href="/life">
-                Life at the Home
-              </Link>
-            </li>
-            <li className="pt-2 text-moon/50">
-              Admissions, Donate, Gallery & News pages arrive in the next phase.
-            </li>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-moon/80">
+            {[
+              ["/about", "About & History"],
+              ["/life", "Life at the Home"],
+              ["/admissions", "Admissions"],
+              ["/donate", "Donate"],
+              ["/gallery", "Gallery"],
+              ["/news", "News"],
+              ["/contact", "Contact"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link className="hover:text-moon" href={href}>
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

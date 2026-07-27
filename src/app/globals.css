@@ -71,3 +71,16 @@
     text-wrap: balance;
   }
 }
+
+@layer components {
+  /* Form fields — shared by application and enquiry forms */
+  .field-label {
+    @apply mb-1.5 block font-ui text-sm font-medium text-ink;
+  }
+  .field-input {
+    @apply w-full rounded-md border border-line bg-paper-panel px-3.5 py-2.5 font-ui text-sm text-ink placeholder:text-ink-faint focus:border-ochre focus:outline-none;
+  }
+  .field-hint {
+    @apply mt-1.5 block font-ui text-xs text-ink-soft;
+  }
+}

@@ -7,9 +7,12 @@ import { site } from "@/content/site";
 import { BellGlyph } from "@/components/blocks";
 
 const nav = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About & History" },
+  { href: "/about", label: "About" },
   { href: "/life", label: "Life at the Home" },
+  { href: "/admissions", label: "Admissions" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/news", label: "News" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -21,13 +24,13 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-night-line bg-night/95 backdrop-blur">
-      <div className="container-page flex h-16 items-center justify-between gap-6">
+      <div className="container-page flex h-16 items-center justify-between gap-4">
         <Link href="/" className="group flex min-w-0 items-center gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-ochre/50 bg-night-soft text-ochre">
             <BellGlyph className="h-[18px] w-[18px]" />
           </span>
           <span className="min-w-0">
-            <span className="block truncate font-display text-[0.98rem] leading-tight text-moon">
+            <span className="block truncate font-display text-[0.95rem] leading-tight text-moon">
               {site.name}
             </span>
             <span className="label block text-[0.6rem] text-ochre">
@@ -36,7 +39,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
           {nav.map((item) => {
             const active = pathname === item.href;
             return (
@@ -44,7 +47,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`label rounded-md px-3.5 py-2 transition-colors ${
+                className={`label rounded-md px-3 py-2 transition-colors ${
                   active
                     ? "text-ochre"
                     : "text-moon/75 hover:bg-night-soft hover:text-moon"
@@ -54,14 +57,17 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <span className="label ml-2 hidden rounded-md border border-night-line px-3 py-2 text-moon/45 lg:inline">
-            Admissions & Donate — coming next
-          </span>
+          <Link
+            href="/donate"
+            className="label ml-3 rounded-md bg-ochre px-4 py-2.5 text-night transition-colors hover:bg-[#e9a640]"
+          >
+            Donate
+          </Link>
         </nav>
 
         <button
           type="button"
-          className="rounded-md border border-night-line p-2 text-moon md:hidden"
+          className="rounded-md border border-night-line p-2 text-moon lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -81,22 +87,24 @@ export function SiteHeader() {
         <nav
           id="mobile-nav"
           aria-label="Main mobile"
-          className="border-t border-night-line bg-night md:hidden"
+          className="border-t border-night-line bg-night lg:hidden"
         >
           <ul className="container-page flex flex-col py-2">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={pathname === item.href ? "page" : undefined}
-                  className={`label block rounded-md px-3 py-3 ${
-                    pathname === item.href ? "text-ochre" : "text-moon/80"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {[{ href: "/", label: "Home" }, ...nav, { href: "/donate", label: "Donate" }].map(
+              (item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={`label block rounded-md px-3 py-3 ${
+                      pathname === item.href ? "text-ochre" : "text-moon/80"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              )
+            )}
           </ul>
         </nav>
       )}

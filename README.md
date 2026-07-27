@@ -1,10 +1,13 @@
 # Sri Ramakrishna Students Home — Website
 
 Official website of Sri Ramakrishna Students Home, Bengaluru (est. 1919).
-**Phase 1** — public website: Home, About & History, Life at the Home.
+**Phases 1–2** — full public website: Home, About & History, Life at the Home,
+Admissions (with online application form), Donate, Gallery, News, Contact
+(with enquiry form).
 
-Stack: Next.js 14 (App Router) · TypeScript · Tailwind CSS · self-hosted fonts.
-Hosting target: **Vercel free tier** (₹0). Database (Supabase) joins in Phase 2.
+Stack: Next.js 14 (App Router) · TypeScript · Tailwind CSS · self-hosted fonts ·
+Supabase (PostgreSQL) for form submissions.
+Hosting target: **Vercel free tier** + **Supabase free tier** (₹0 total).
 
 ---
 
@@ -30,6 +33,31 @@ npm run build && npm start
    redeploys automatically.
 5. When a donor sponsors a real domain (~₹700/yr for `.org`/`.in`), add it in
    Vercel → Project → Settings → Domains. No code change needed.
+
+---
+
+## Connect the database (one-time, ~10 minutes)
+
+The application form (`/admissions`) and enquiry form (`/contact`) save into
+Supabase — which is hosted **PostgreSQL**. Until it is connected, the forms
+politely tell visitors to contact the office instead.
+
+1. Create a free account at supabase.com → **New project** (choose a region in
+   India/Singapore, set a strong database password and keep it safe).
+2. In the project: **SQL Editor → New query**, paste the whole of
+   `supabase/schema.sql`, press **Run**. This creates the
+   `admission_applications` and `enquiries` tables with security rules
+   (the public can *submit* but can never read or change anything).
+3. **Settings → API**: copy the *Project URL* and the *anon public* key.
+4. Locally: copy `.env.example` to `.env.local` and paste both values.
+5. On Vercel: Project → **Settings → Environment Variables** → add the same
+   two variables → **Redeploy**.
+6. Read submissions in Supabase → **Table Editor** →
+   `admission_applications` / `enquiries`. (A proper review dashboard for the
+   committee comes in Phase 6.)
+
+Never put the `service_role` key anywhere in this project — the anon key is
+the only one the website needs.
 
 ---
 
@@ -100,8 +128,8 @@ Accessibility built in: skip link, keyboard focus rings, semantic landmarks,
 ## Project roadmap
 
 - [x] **Phase 1** — public site: Home, About & History, Life at the Home
-- [ ] **Phase 2** — Admissions (info + online application form), Donate (bank
-      details + UPI QR), Gallery, News, Contact · Supabase database joins here
+- [x] **Phase 2** — Admissions (info + online application form), Donate (bank
+      details + UPI QR), Gallery, News, Contact · Supabase (PostgreSQL) connected
 - [ ] **Phase 3** — login, roles (posts), member profiles, dashboard, announcements
 - [ ] **Phase 4** — Turn List module (TLP)
 - [ ] **Phase 5** — Registers (donated items, food store, veg, office)
