@@ -152,7 +152,7 @@ Accessibility built in: skip link, keyboard focus rings, semantic landmarks,
       details + UPI QR), Gallery, News, Contact · Supabase (PostgreSQL) connected
 - [x] **Phase 3** — login, roles (posts), member profiles, dashboard, announcements
 - [x] **Phase 4** — Turn List module (TLP) — run `supabase/phase4.sql` once
-- [ ] **Phase 5** — Registers (donated items, food store, veg, office)
+- [x] **Phase 5** — Registers (donated items, food store, veg, office) — run `supabase/phase5.sql` once
 - [ ] **Phase 6** — Scholarship section + admission review pipeline for the committee
 - [ ] **Phase 7** — polish, backups, handover docs for next year's post-holders
 

@@ -27,7 +27,7 @@ with the seriousness of a real institution's public face.
    markers for unfilled real-world facts. Never hardcode facts inside pages.
 6. Run `npm run build` and make sure it passes before considering any task done.
 
-## Current state (Phases 1–4 complete)
+## Current state (Phases 1–5 complete)
 
 - Live at: https://sri-ramakrishna-students-home.vercel.app (Vercel,
   auto-deploys from `main` of the GitHub repo)
@@ -49,14 +49,24 @@ with the seriousness of a real institution's public face.
   `/app/turns/types` and `/app/turns/allot` (TLP/admin only: weighted-random
   fair draft, manual adjust, publish, swap, remove). Dashboard shows today's
   turns live. Query helpers in `src/lib/turns.ts`.
+- **Registers (Phase 5):** `/app/registers` (+ per-slug pages and per-item
+  history) — four fixed registers each owned by a post (donated→Stock
+  Minister, store→Store Keeper, veg→Veg Minister, office→Collector).
+  Append-only entries; stock kept by DB triggers; donor required for
+  incoming donated items (SQL-enforced); monthly summary; client-side CSV
+  export; dashboard low-stock card for keepers/admin only.
 - DB: `supabase/schema.sql` (Phase 2: `admission_applications`, `enquiries`;
   RLS anon INSERT only) + `supabase/phase3.sql` (Phase 3: `profiles`,
   `post_assignments` with `post_type` enum, `announcements`; security-definer
   helpers `is_member()`/`has_post()`/`is_admin()`; strict RLS) +
   `supabase/phase4.sql` (Phase 4: `turn_types`, `turn_assignments`;
   `can_manage_turns()`; members may update only their own row and a trigger
-  restricts that to `status`). Migrations are append-only: never edit an
-  applied file, add `phase5.sql` etc.
+  restricts that to `status`) + `supabase/phase5.sql` (Phase 5: `registers`,
+  `register_items`, `register_entries`; `current_profile_id()`,
+  `can_manage_register()`; entry authorship stamped by trigger; no UPDATE
+  policy on entries). `supabase/bootstrap-admin.sql` = idempotent first-admin
+  / emergency-handover script. Migrations are append-only: never edit an
+  applied file, add `phase6.sql` etc.
 - Admin rights follow the `admin` **post** (assigned per academic year, e.g.
   "2026-27" — helper `academicYear()` in `src/lib/types.ts`).
 - Env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
@@ -101,16 +111,14 @@ Tokens in `tailwind.config.ts`:
 
 ## Roadmap — build in this order, one phase per instruction
 
-- **Phase 5 (next):** Registers — donated items / food store / veg / office;
-  entries audit who/when; monthly summaries; CSV export; low-stock flags.
-- **Phase 6:** Scholarship module + admissions review pipeline (status board,
+- **Phase 6 (next):** Scholarship module + admissions review pipeline (status board,
   interview dates, remarks, committee role, PDF export, one-click convert
   selected applicant → member profile).
 - **Phase 7:** polish, backups, handover docs for next year's post-holders.
 
-Database tables for phases 5–6 are sketched in `SRSH_Website_Blueprint.md`
+Database tables for phase 6 are sketched in `SRSH_Website_Blueprint.md`
 §7 — follow that schema outline, add migrations as new files in `supabase/`
-(never edit applied migrations retroactively; append `phase5.sql` etc.).
+(never edit applied migrations retroactively; append `phase6.sql` etc.).
 
 ## Working style
 
