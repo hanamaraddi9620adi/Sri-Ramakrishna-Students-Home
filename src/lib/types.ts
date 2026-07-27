@@ -72,6 +72,33 @@ export type Announcement = {
   deleted_at: string | null;
 };
 
+export type TurnType = {
+  id: string;
+  name: string;
+  description: string | null;
+  people_needed: number;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TurnAssignment = {
+  id: string;
+  turn_date: string; // "2026-07-27"
+  turn_type_id: string;
+  profile_id: string;
+  status: "pending" | "done";
+  assigned_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+/** Today's date as the DB stores turn dates: "YYYY-MM-DD" in IST. */
+export function turnDate(date: Date = new Date()): string {
+  // en-CA formats as YYYY-MM-DD; the Home lives in IST.
+  return date.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+}
+
 /**
  * The academic year a date falls in, as "2026-27".
  * The Home's year turns over with admissions in June.
