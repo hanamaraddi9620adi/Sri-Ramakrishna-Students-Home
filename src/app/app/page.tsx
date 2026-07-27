@@ -7,8 +7,11 @@ import { fetchAssignments, type AssignmentRow } from "@/lib/turns";
 import {
   POST_LABELS,
   academicYear,
+  isLowStock,
   turnDate,
   type Announcement,
+  type Register,
+  type RegisterItem,
 } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -38,10 +41,13 @@ export default async function DashboardPage() {
   // Latest internal notices (RLS already filters what this person may see).
   let latest: Announcement[] = [];
   let todaysTurns: AssignmentRow[] = [];
+  // Low-stock alerts, only for registers this person keeps (admin: all).
+  let lowStock: { register: Register; item: RegisterItem }[] = [];
+  let keepsARegister = false;
   const supabase = getServerSupabase();
   if (supabase) {
     const today = turnDate();
-    const [annRes, turns] = await Promise.all([
+    const [annRes, turns, registersRes, itemsRes] = await Promise.all([
       supabase
         .from("announcements")
         .select("*")
@@ -49,9 +55,22 @@ export default async function DashboardPage() {
         .order("published_at", { ascending: false })
         .limit(5),
       fetchAssignments(supabase, today, today),
+      supabase.from("registers").select("*"),
+      supabase.from("register_items").select("*").not("low_stock_at", "is", null),
     ]);
     latest = (annRes.data ?? []) as Announcement[];
     todaysTurns = turns;
+
+    const registers = (registersRes.data ?? []) as Register[];
+    const myRegisters = registers.filter(
+      (r) => session.isAdmin || session.posts.includes(r.managed_by_post)
+    );
+    keepsARegister = myRegisters.length > 0;
+    const byId = new Map(myRegisters.map((r) => [r.id, r]));
+    for (const item of (itemsRes.data ?? []) as RegisterItem[]) {
+      const register = byId.get(item.register_id);
+      if (register && isLowStock(item)) lowStock.push({ register, item });
+    }
   }
 
   const firstName = profile?.full_name.split(" ")[0] ?? "friend";
@@ -184,6 +203,39 @@ export default async function DashboardPage() {
               </p>
             )}
           </div>
+          {/* Low stock — only for the responsible post-holder / admin */}
+          {keepsARegister && (
+            <div className="rounded-lg border border-line bg-paper-panel p-6">
+              <div className="flex items-center justify-between gap-4">
+                <Eyebrow>Low stock</Eyebrow>
+                <Link href="/app/registers" className="label text-ochre-text hover:underline">
+                  Registers
+                </Link>
+              </div>
+              {lowStock.length > 0 ? (
+                <ul className="mt-4 space-y-2">
+                  {lowStock.map(({ register, item }) => (
+                    <li key={item.id} className="font-ui text-sm">
+                      <Link
+                        href={`/app/registers/${register.slug}`}
+                        className="text-ink hover:underline"
+                      >
+                        <span className="mr-2 inline-block rounded bg-kumkum/10 px-1.5 py-0.5 text-xs font-semibold text-kumkum">
+                          low
+                        </span>
+                        {item.item_name} — {Number(item.current_qty)} {item.unit} left
+                        <span className="text-ink-soft"> · {register.name}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-4 leading-relaxed text-ink-soft">
+                  Everything you keep is stocked above its warning level.
+                </p>
+              )}
+            </div>
+          )}
           {/* Coming in Phase 6 — clearly marked placeholder */}
           <div className="rounded-lg border border-dashed border-line bg-paper-shade/60 p-6">
             <Eyebrow>Scholarship deadlines</Eyebrow>
