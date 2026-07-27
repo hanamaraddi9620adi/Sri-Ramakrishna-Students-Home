@@ -2,7 +2,14 @@ import Link from "next/link";
 import { getSessionInfo } from "@/lib/auth";
 import { getServerSupabase } from "@/lib/supabase-server";
 import { DayOrder, Eyebrow } from "@/components/blocks";
-import { POST_LABELS, academicYear, type Announcement } from "@/lib/types";
+import { TurnDoneButton } from "@/components/turn-done-button";
+import { fetchAssignments, type AssignmentRow } from "@/lib/turns";
+import {
+  POST_LABELS,
+  academicYear,
+  turnDate,
+  type Announcement,
+} from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -30,15 +37,21 @@ export default async function DashboardPage() {
 
   // Latest internal notices (RLS already filters what this person may see).
   let latest: Announcement[] = [];
+  let todaysTurns: AssignmentRow[] = [];
   const supabase = getServerSupabase();
   if (supabase) {
-    const { data } = await supabase
-      .from("announcements")
-      .select("*")
-      .is("deleted_at", null)
-      .order("published_at", { ascending: false })
-      .limit(5);
-    latest = (data ?? []) as Announcement[];
+    const today = turnDate();
+    const [annRes, turns] = await Promise.all([
+      supabase
+        .from("announcements")
+        .select("*")
+        .is("deleted_at", null)
+        .order("published_at", { ascending: false })
+        .limit(5),
+      fetchAssignments(supabase, today, today),
+    ]);
+    latest = (annRes.data ?? []) as Announcement[];
+    todaysTurns = turns;
   }
 
   const firstName = profile?.full_name.split(" ")[0] ?? "friend";
@@ -132,15 +145,46 @@ export default async function DashboardPage() {
           </div>
         </div>
 
-        {/* Coming in later phases — clearly marked placeholders */}
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          <div className="rounded-lg border border-dashed border-line bg-paper-shade/60 p-6">
-            <Eyebrow>Today&rsquo;s turns</Eyebrow>
-            <p className="mt-3 leading-relaxed text-ink-soft">
-              The turn list moves here in Phase 4 — today&rsquo;s allotment,
-              your own turn highlighted, and the history.
-            </p>
+          {/* Today's turns — live since Phase 4 */}
+          <div className="rounded-lg border border-line bg-paper-panel p-6">
+            <div className="flex items-center justify-between gap-4">
+              <Eyebrow>Today&rsquo;s turns</Eyebrow>
+              <Link href="/app/turns" className="label text-ochre-text hover:underline">
+                All turns
+              </Link>
+            </div>
+            {todaysTurns.length > 0 ? (
+              <ul className="mt-4 space-y-2">
+                {todaysTurns.map((a) => {
+                  const mine = profile !== null && a.profile_id === profile.id;
+                  return (
+                    <li
+                      key={a.id}
+                      className={`flex flex-wrap items-center justify-between gap-2 rounded-md px-3 py-2 font-ui text-sm ${
+                        mine ? "bg-ochre-faint" : ""
+                      }`}
+                    >
+                      <span className="text-ink">
+                        {a.turn_type?.name} —{" "}
+                        <span className={mine ? "font-semibold text-ochre-text" : "text-ink-soft"}>
+                          {a.profile?.full_name}
+                          {mine && " (you)"}
+                        </span>
+                        {a.status === "done" && !mine && <span className="ml-1.5">✓</span>}
+                      </span>
+                      {mine && <TurnDoneButton assignmentId={a.id} status={a.status} />}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="mt-4 leading-relaxed text-ink-soft">
+                No turns allotted for today yet.
+              </p>
+            )}
           </div>
+          {/* Coming in Phase 6 — clearly marked placeholder */}
           <div className="rounded-lg border border-dashed border-line bg-paper-shade/60 p-6">
             <Eyebrow>Scholarship deadlines</Eyebrow>
             <p className="mt-3 leading-relaxed text-ink-soft">
