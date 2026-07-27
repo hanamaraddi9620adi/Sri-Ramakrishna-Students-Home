@@ -1,0 +1,73 @@
+/* Self-hosted fonts — no external requests, works offline and on free tiers */
+@import "@fontsource/libre-caslon-text/400.css";
+@import "@fontsource/libre-caslon-text/400-italic.css";
+@import "@fontsource/libre-caslon-text/700.css";
+@import "@fontsource/spectral/300.css";
+@import "@fontsource/spectral/400.css";
+@import "@fontsource/spectral/400-italic.css";
+@import "@fontsource/spectral/500.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+    font-feature-settings: "kern";
+  }
+
+  ::selection {
+    background: #dc8e1f55;
+  }
+
+  /* Visible, consistent keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid #dc8e1f;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small uppercase label in IBM Plex — used for eyebrows, nav, times */
+  .label {
+    @apply font-ui text-[0.72rem] font-semibold uppercase tracking-label;
+  }
+
+  /* The kumkum mark — a single small dot used before eyebrows */
+  .kumkum-dot::before {
+    content: "";
+    @apply mr-2 inline-block h-[7px] w-[7px] rounded-full bg-kumkum align-middle;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

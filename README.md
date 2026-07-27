@@ -1,0 +1,111 @@
+# Sri Ramakrishna Students Home — Website
+
+Official website of Sri Ramakrishna Students Home, Bengaluru (est. 1919).
+**Phase 1** — public website: Home, About & History, Life at the Home.
+
+Stack: Next.js 14 (App Router) · TypeScript · Tailwind CSS · self-hosted fonts.
+Hosting target: **Vercel free tier** (₹0). Database (Supabase) joins in Phase 2.
+
+---
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # → http://localhost:3000
+```
+
+Production check before deploying:
+
+```bash
+npm run build && npm start
+```
+
+## Deploy free on Vercel
+
+1. Push this folder to a GitHub repository.
+2. Go to vercel.com → **Add New → Project** → import the repo.
+3. Framework is auto-detected (Next.js). Press **Deploy**. Done.
+4. You get a free URL like `srsh-website.vercel.app`. Every `git push` to `main`
+   redeploys automatically.
+5. When a donor sponsors a real domain (~₹700/yr for `.org`/`.in`), add it in
+   Vercel → Project → Settings → Domains. No code change needed.
+
+---
+
+## Editing content (important — read this)
+
+**All text, names, numbers and TODOs live in one file:**
+
+```
+src/content/site.ts
+```
+
+Search that file for `[EDIT]` and replace each with the Home's real details:
+
+- office address, phone, email
+- the deployed URL (for correct SEO tags)
+- history timeline milestones (1919 and "Today" are already written)
+- trust/committee details on the About page (one `[EDIT]` block lives in
+  `src/app/about/page.tsx`)
+
+### Adding real photographs
+
+Placeholder frames (`PhotoSlot`) mark where photos go. To replace one:
+
+1. Put the image in `public/` (e.g. `public/home-front.jpg`).
+2. In the page, swap the `<PhotoSlot …/>` for:
+
+```tsx
+import Image from "next/image";
+
+<Image
+  src="/home-front.jpg"
+  alt="Front of Sri Ramakrishna Students Home"
+  width={1200}
+  height={900}
+  className="rounded-lg border border-line"
+/>
+```
+
+Use compressed JPGs (< 400 KB each) so the site stays fast.
+
+---
+
+## Design system (for whoever maintains this next)
+
+Tokens are defined in `tailwind.config.ts`:
+
+| Token | Meaning |
+|---|---|
+| `night` | pre-dawn indigo — the 5:55 first bell. Header, hero, footer. |
+| `ochre` | the ochre of the Ramakrishna tradition. Accents, CTAs. |
+| `kumkum` | sacred red. Tiny dot marks only — never large areas. |
+| `paper` | warm paper ground; `paper-panel` for cards. |
+| `ink` | indigo-leaning text ink. |
+
+Type roles: `font-display` (Libre Caslon Text — headings), `font-body`
+(Spectral — reading text), `font-ui` (IBM Plex Sans — labels, buttons, times).
+Fonts are self-hosted via Fontsource (no Google requests, works offline).
+
+The signature element is the **Order of the Day** strip
+(`src/components/blocks.tsx` → `DayOrder`), driven by `dayOrder` in the content
+file. If bell timings ever change, change them there.
+
+Accessibility built in: skip link, keyboard focus rings, semantic landmarks,
+`prefers-reduced-motion` respected by all animations.
+
+---
+
+## Project roadmap
+
+- [x] **Phase 1** — public site: Home, About & History, Life at the Home
+- [ ] **Phase 2** — Admissions (info + online application form), Donate (bank
+      details + UPI QR), Gallery, News, Contact · Supabase database joins here
+- [ ] **Phase 3** — login, roles (posts), member profiles, dashboard, announcements
+- [ ] **Phase 4** — Turn List module (TLP)
+- [ ] **Phase 5** — Registers (donated items, food store, veg, office)
+- [ ] **Phase 6** — Scholarship section + admission review pipeline for the committee
+- [ ] **Phase 7** — polish, backups, handover docs for next year's post-holders
+
+Full plan: see `SRSH_Website_Blueprint.md` (kept with the project owner).
