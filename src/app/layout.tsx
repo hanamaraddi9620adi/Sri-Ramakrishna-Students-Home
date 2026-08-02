@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { site } from "@/content/site";
+import { photos, site } from "@/content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -17,6 +17,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: site.name,
+    // What appears when the Home's link is shared on WhatsApp or
+    // posted anywhere: the front gate, with a written description.
+    images: [
+      {
+        url: photos.hero.src,
+        width: 1190,
+        height: 880,
+        alt: photos.hero.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.city}`,
+    description: site.description,
+    images: [photos.hero.src],
   },
   robots: { index: true, follow: true },
 };

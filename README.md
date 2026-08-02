@@ -1,9 +1,10 @@
 # Sri Ramakrishna Students Home — Website
 
 Official website of Sri Ramakrishna Students Home, Bengaluru (est. 1919).
-**Phases 1–2** — full public website: Home, About & History, Life at the Home,
-Admissions (with online application form), Donate, Gallery, News, Contact
-(with enquiry form).
+A complete public website **and** the internal system the Home actually runs
+on: member profiles and yearly posts, the TLP's turn list, the four registers,
+the scholarship section, the committee's admissions pipeline, notices, and a
+photograph gallery old boarders can contribute to.
 
 Stack: Next.js 14 (App Router) · TypeScript · Tailwind CSS · self-hosted fonts ·
 Supabase (PostgreSQL) for form submissions.
@@ -198,6 +199,14 @@ Accessibility built in: skip link, keyboard focus rings, semantic landmarks,
 - [x] **Phase 4** — Turn List module (TLP) — run `supabase/phase4.sql` once
 - [x] **Phase 5** — Registers (donated items, food store, veg, office) — run `supabase/phase5.sql` once
 - [x] **Phase 6** — Scholarship section + admission review pipeline for the committee — run `supabase/phase6.sql` once
-- [ ] **Phase 7** — polish, backups, handover docs for next year's post-holders
+- [x] **Phase 7** — audit, security review, backups, handover docs
+
+**The plan is complete.** Start here if you are new:
+
+| Question | File |
+|---|---|
+| I hold a post this year — what do I do? | [HANDOVER.md](HANDOVER.md) |
+| Who can see and change what, and why? | [docs/SECURITY.md](docs/SECURITY.md) |
+| How do I back up and restore the records? | [docs/BACKUPS.md](docs/BACKUPS.md) |
 
 Full plan: see `SRSH_Website_Blueprint.md` (kept with the project owner).

@@ -27,7 +27,13 @@ with the seriousness of a real institution's public face.
    markers for unfilled real-world facts. Never hardcode facts inside pages.
 6. Run `npm run build` and make sure it passes before considering any task done.
 
-## Current state (Phases 1–6 complete)
+## Current state — **all seven phases complete**
+
+The blueprint is finished. Anything beyond this is a new plan, not a phase.
+Read `HANDOVER.md` (for post-holders), `docs/SECURITY.md` (every RLS rule and
+what was tested) and `docs/BACKUPS.md` (the Collector's monthly routine)
+before changing anything.
+
 
 - Live at: https://sri-ramakrishna-students-home.vercel.app (Vercel,
   auto-deploys from `main` of the GitHub repo)
@@ -144,16 +150,20 @@ Tokens in `tailwind.config.ts`:
   selection. Committee members may get restricted logins; also need printable
   PDF export of applications for offline review.
 
-## Roadmap — build in this order, one phase per instruction
+## Roadmap — complete
 
-- **Phase 7 (next, and last):** audit and harden — accessibility, mobile,
-  empty/error/loading states, a security review of every RLS policy written
-  to `docs/SECURITY.md`, performance/SEO, `docs/BACKUPS.md` (how to export
-  and restore Supabase), and `HANDOVER.md` for next year's post-holders in
-  language a non-technical Steward can follow. Sweep remaining `[EDIT]`
-  markers. No new features.
+Phases 1–7 are all built and deployed. Phase 7 (audit and hardening)
+verified: one `h1` per page, no image without alt text, no unlabelled form
+field, every colour pair meets WCAG AA, every public page static or ISR, no
+`service_role` anywhere, `/app` and `/login` excluded from search engines,
+and every anonymous read/write/delete attempt refused on the live database.
 
-After Phase 7 the blueprint is complete; anything further is a new plan.
+**Still waiting on the Home, not on code:** the bank details and 80G line for
+`/donate`, the trust's official name and committee list for `/about`, and the
+history milestones. All are `[EDIT]` markers in `src/content/site.ts`.
+
+Sensible future ideas, deliberately **not** built: an alumni portal, a
+sponsored custom domain, and email notifications. Each is a fresh plan.
 
 ## Working style
 
