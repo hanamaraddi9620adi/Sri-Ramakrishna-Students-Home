@@ -96,8 +96,18 @@ before approving.
 ### Migrations to run once, in order
 
 `schema.sql` → `phase3.sql` → `phase4.sql` → `phase5.sql` → `phase5b.sql`
-→ `phase5c.sql`. Paste each into the Supabase SQL Editor with nothing
-selected and press Run.
+→ `phase5c.sql` → `phase6.sql`. Paste each into the Supabase SQL Editor
+with nothing selected and press Run.
+
+### Giving a committee member a login
+
+Committee members are not residents, and they see **only** the admissions
+module — not the members' directory, turns, registers or scholarships.
+The database enforces this, not just the menu. To set one up:
+
+1. Add them under **Members** with status **Committee (non-resident)**.
+2. On their page, assign the post **Committee member** for this academic year.
+3. Invite their email from Supabase → Authentication → Users → Invite user.
 
 ---
 
@@ -187,7 +197,7 @@ Accessibility built in: skip link, keyboard focus rings, semantic landmarks,
 - [x] **Phase 3** — login, roles (posts), member profiles, dashboard, announcements
 - [x] **Phase 4** — Turn List module (TLP) — run `supabase/phase4.sql` once
 - [x] **Phase 5** — Registers (donated items, food store, veg, office) — run `supabase/phase5.sql` once
-- [ ] **Phase 6** — Scholarship section + admission review pipeline for the committee
+- [x] **Phase 6** — Scholarship section + admission review pipeline for the committee — run `supabase/phase6.sql` once
 - [ ] **Phase 7** — polish, backups, handover docs for next year's post-holders
 
 Full plan: see `SRSH_Website_Blueprint.md` (kept with the project owner).

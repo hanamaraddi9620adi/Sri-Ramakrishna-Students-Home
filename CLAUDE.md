@@ -27,7 +27,7 @@ with the seriousness of a real institution's public face.
    markers for unfilled real-world facts. Never hardcode facts inside pages.
 6. Run `npm run build` and make sure it passes before considering any task done.
 
-## Current state (Phases 1–5 complete)
+## Current state (Phases 1–6 complete)
 
 - Live at: https://sri-ramakrishna-students-home.vercel.app (Vercel,
   auto-deploys from `main` of the GitHub repo)
@@ -66,11 +66,24 @@ with the seriousness of a real institution's public face.
   `can_manage_register()`; entry authorship stamped by trigger; no UPDATE
   policy on entries) + `supabase/phase5b.sql` (`access_requests`,
   `can_review_access()`) + `supabase/phase5c.sql` (gallery bucket +
-  `gallery_submissions`). `supabase/bootstrap-admin.sql` = idempotent
-  first-admin / emergency-handover script. Migrations are append-only: never
-  edit an applied file, add `phase6.sql` etc.
+  `gallery_submissions`) + `supabase/phase6.sql` (`scholarship_schemes`,
+  `scholarship_applications`, `can_manage_scholarships()`,
+  `can_review_admissions()`; SELECT/UPDATE on `admission_applications` for
+  committee/Steward/admin — anon INSERT unchanged, still **no anon SELECT**).
+  `supabase/bootstrap-admin.sql` = idempotent first-admin / emergency-handover
+  script. Migrations are append-only: never edit an applied file, add
+  `phase7.sql` etc.
 - Admin rights follow the `admin` **post** (assigned per academic year, e.g.
   "2026-27" — helper `academicYear()` in `src/lib/types.ts`).
+- **Scholarships & admissions (Phase 6):** `/app/scholarships` (deadlines for
+  every member; schemes + per-student tracker for the Scholarship Section
+  Manager/admin; a resident sees only their own rows). `/app/admissions`
+  five-stage board + detail page + `/app/admissions/print` (print-stylesheet
+  page for browser Print → Save as PDF; **no PDF library**), and admin-only
+  convert-applicant-to-member. **Committee members see admissions and nothing
+  else** — enforced by RLS (`is_member()` excludes status `committee`), with
+  the nav and a dashboard redirect merely keeping the UI honest. To set one
+  up: profile `status = 'committee'` **and** the `committee` post assigned.
 - **Photographs & gallery:** the Home's real photographs live in
   `public/photos/` (web-sized JPEGs). Originals go in `HomePics/`, which is
   **gitignored** — run `node scripts/optimise-photos.mjs` after adding any,
@@ -133,14 +146,14 @@ Tokens in `tailwind.config.ts`:
 
 ## Roadmap — build in this order, one phase per instruction
 
-- **Phase 6 (next):** Scholarship module + admissions review pipeline (status board,
-  interview dates, remarks, committee role, PDF export, one-click convert
-  selected applicant → member profile).
-- **Phase 7:** polish, backups, handover docs for next year's post-holders.
+- **Phase 7 (next, and last):** audit and harden — accessibility, mobile,
+  empty/error/loading states, a security review of every RLS policy written
+  to `docs/SECURITY.md`, performance/SEO, `docs/BACKUPS.md` (how to export
+  and restore Supabase), and `HANDOVER.md` for next year's post-holders in
+  language a non-technical Steward can follow. Sweep remaining `[EDIT]`
+  markers. No new features.
 
-Database tables for phase 6 are sketched in `SRSH_Website_Blueprint.md`
-§7 — follow that schema outline, add migrations as new files in `supabase/`
-(never edit applied migrations retroactively; append `phase6.sql` etc.).
+After Phase 7 the blueprint is complete; anything further is a new plan.
 
 ## Working style
 
