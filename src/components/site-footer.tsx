@@ -18,8 +18,22 @@ export function SiteFooter() {
             {site.contact.addressLines.map((line) => (
               <p key={line}>{line}</p>
             ))}
-            <p className="pt-2">{site.contact.phone}</p>
-            <p>{site.contact.email}</p>
+            <p className="pt-2">
+              <a
+                href={`tel:${site.contact.phone.replace(/[^0-9+]/g, "")}`}
+                className="transition-colors hover:text-ochre"
+              >
+                {site.contact.phone}
+              </a>
+            </p>
+            <p>
+              <a
+                href={`mailto:${site.contact.email}`}
+                className="transition-colors hover:text-ochre"
+              >
+                {site.contact.email}
+              </a>
+            </p>
           </address>
         </div>
 

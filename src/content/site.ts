@@ -24,10 +24,8 @@ export const site = {
       "V. V. Puram, Basavanagudi",
       "Bengaluru, Karnataka 560004",
     ],
-    /** [EDIT] office phone */
-    phone: "[EDIT phone]",
-    /** [EDIT] official email */
-    email: "[EDIT email]",
+    phone: "080-2667 2757",
+    email: "srkshomeinfo@gmail.com",
   },
 };
 

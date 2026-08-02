@@ -38,11 +38,25 @@ export default function ContactPage() {
             <dl className="mt-6 space-y-3 border-t border-line pt-6">
               <div className="grid grid-cols-[5rem,1fr] gap-2">
                 <dt className="label text-ink-soft">Phone</dt>
-                <dd className="font-ui text-sm text-ink">{site.contact.phone}</dd>
+                <dd className="font-ui text-sm text-ink">
+                  <a
+                    href={`tel:${site.contact.phone.replace(/[^0-9+]/g, "")}`}
+                    className="transition-colors hover:text-ochre-text"
+                  >
+                    {site.contact.phone}
+                  </a>
+                </dd>
               </div>
               <div className="grid grid-cols-[5rem,1fr] gap-2">
                 <dt className="label text-ink-soft">Email</dt>
-                <dd className="font-ui text-sm text-ink">{site.contact.email}</dd>
+                <dd className="font-ui text-sm text-ink">
+                  <a
+                    href={`mailto:${site.contact.email}`}
+                    className="break-all transition-colors hover:text-ochre-text"
+                  >
+                    {site.contact.email}
+                  </a>
+                </dd>
               </div>
             </dl>
             <a
