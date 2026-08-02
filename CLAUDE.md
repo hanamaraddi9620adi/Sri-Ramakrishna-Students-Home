@@ -64,13 +64,35 @@ with the seriousness of a real institution's public face.
   restricts that to `status`) + `supabase/phase5.sql` (Phase 5: `registers`,
   `register_items`, `register_entries`; `current_profile_id()`,
   `can_manage_register()`; entry authorship stamped by trigger; no UPDATE
-  policy on entries). `supabase/bootstrap-admin.sql` = idempotent first-admin
-  / emergency-handover script. Migrations are append-only: never edit an
-  applied file, add `phase6.sql` etc.
+  policy on entries) + `supabase/phase5b.sql` (`access_requests`,
+  `can_review_access()`) + `supabase/phase5c.sql` (gallery bucket +
+  `gallery_submissions`). `supabase/bootstrap-admin.sql` = idempotent
+  first-admin / emergency-handover script. Migrations are append-only: never
+  edit an applied file, add `phase6.sql` etc.
 - Admin rights follow the `admin` **post** (assigned per academic year, e.g.
   "2026-27" — helper `academicYear()` in `src/lib/types.ts`).
+- **Photographs & gallery:** the Home's real photographs live in
+  `public/photos/` (web-sized JPEGs). Originals go in `HomePics/`, which is
+  **gitignored** — run `node scripts/optimise-photos.mjs` after adding any,
+  then list them in `galleryAlbums` / `photos` in `src/content/site.ts` with
+  honest alt text. `HeroBackdrop` (blocks.tsx) puts a photograph behind a
+  night hero; `ParallaxPhoto` and `PhotoGrid` (photo-motion.tsx) give the
+  home-page drift and the lightbox — all respect `prefers-reduced-motion`.
+- **Community gallery:** anyone may send a photograph from `/gallery`; it
+  lands as `pending` and only the admin/Steward can publish it from
+  `/app/gallery` (rejecting deletes the file from storage). Supabase Storage
+  bucket `gallery`, 5 MB, images only, random filenames. See the privacy note
+  in `supabase/phase5c.sql` before changing anything there.
+- **Access requests:** `/login` carries a public request form; Steward,
+  Collector or admin approve in `/app/members`, which creates the profile.
+  The invite email itself is still sent by hand from the Supabase dashboard
+  (Authentication → Users → Invite user) — that is the deliberate cost of
+  never using the service_role key. **SMS/phone invites are impossible on the
+  free tier** (they need a paid provider); email is the identity.
 - Env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
   (see `.env.example`; local values live in `.env.local`, gitignored).
+- Local checkout lives at `E:\Sri-Ramakrishna-Students-Home`. GitHub is the
+  only backup — push after every session.
 
 ## Stack
 

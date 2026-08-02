@@ -79,6 +79,26 @@ logged-in area at `/app`.
   of `supabase/bootstrap-admin.sql` and run it in the SQL Editor. It is
   safe to run repeatedly — every step skips itself if already done.
 
+### How someone new gets a login
+
+1. They fill the **Request access** form at the bottom of `/login`.
+2. The Steward, the Collector or the admin sees it in the members' area
+   under **Members** and presses **Approve** — that creates their profile.
+3. The admin sends the actual invitation: Supabase → **Authentication →
+   Users → Invite user** → the same email address. The login links itself
+   to the waiting profile.
+
+Phone/SMS invitations are not possible on the free tier (they need a paid
+SMS provider), so email is how logins work. The phone number on a profile
+is contact information only — useful for the Steward to verify someone
+before approving.
+
+### Migrations to run once, in order
+
+`schema.sql` → `phase3.sql` → `phase4.sql` → `phase5.sql` → `phase5b.sql`
+→ `phase5c.sql`. Paste each into the Supabase SQL Editor with nothing
+selected and press Run.
+
 ---
 
 ## Editing content (important — read this)
@@ -98,6 +118,20 @@ Search that file for `[EDIT]` and replace each with the Home's real details:
   `src/app/about/page.tsx`)
 
 ### Adding real photographs
+
+The Home's photographs are already in place. To add more:
+
+1. Put the full-size originals into `HomePics/` (this folder is **not** in
+   git — keep your own backup of it).
+2. Run `node scripts/optimise-photos.mjs`. It writes web-sized copies into
+   `public/photos/` — about 100–200 KB each instead of 2 MB.
+3. List the new files in `photos` / `galleryAlbums` in `src/content/site.ts`,
+   each with a short honest `alt` description.
+
+Photographs sent by old boarders through the website need no work: approve
+them in the members' area under **Gallery**.
+
+### Older note on placeholder frames
 
 Placeholder frames (`PhotoSlot`) mark where photos go. To replace one:
 
