@@ -306,7 +306,7 @@ export function TurnAllotment({
       {/* ── Recent load, lightest first — the TLP's defence ── */}
       <div>
         <p className="field-label">Turns in the last 30 days (lightest first)</p>
-        <div className="mt-2 overflow-hidden rounded-lg border border-line">
+        <div className="mt-2 overflow-x-auto rounded-lg border border-line">
           <table className="w-full bg-paper-panel font-ui text-sm">
             <tbody>
               {load.map((l) => (

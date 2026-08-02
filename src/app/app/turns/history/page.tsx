@@ -86,7 +86,7 @@ export default async function TurnsHistoryPage() {
             {fairness.length === 0 ? (
               <p className="leading-relaxed text-ink-soft">No residents yet.</p>
             ) : (
-              <div className="overflow-hidden rounded-lg border border-line">
+              <div className="overflow-x-auto rounded-lg border border-line">
                 <table className="w-full bg-paper-panel font-ui text-sm">
                   <thead>
                     <tr className="border-b border-line bg-paper-shade/60 text-left">

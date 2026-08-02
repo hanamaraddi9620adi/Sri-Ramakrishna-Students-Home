@@ -128,7 +128,7 @@ export default async function RegisterPage({ params }: { params: { slug: string 
                 No entries recorded this month yet.
               </p>
             ) : (
-              <div className="mt-4 overflow-hidden rounded-lg border border-line">
+              <div className="mt-4 overflow-x-auto rounded-lg border border-line">
                 <table className="w-full bg-paper-panel font-ui text-sm">
                   <thead>
                     <tr className="border-b border-line bg-paper-shade/60 text-left">
