@@ -93,6 +93,99 @@ export type TurnAssignment = {
   updated_at: string;
 };
 
+export type ScholarshipScheme = {
+  id: string;
+  name: string;
+  provider: string | null;
+  amount: number | null;
+  deadline: string | null;
+  documents_needed: string | null;
+  notes: string | null;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export const SCHOLARSHIP_STATUSES = [
+  "applied",
+  "documents_pending",
+  "sanctioned",
+  "received",
+] as const;
+
+export type ScholarshipStatus = (typeof SCHOLARSHIP_STATUSES)[number];
+
+export const SCHOLARSHIP_STATUS_LABELS: Record<ScholarshipStatus, string> = {
+  applied: "Applied",
+  documents_pending: "Documents pending",
+  sanctioned: "Sanctioned",
+  received: "Received",
+};
+
+export type ScholarshipApplication = {
+  id: string;
+  scheme_id: string;
+  profile_id: string;
+  status: ScholarshipStatus;
+  amount_received: number | null;
+  remarks: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+/** The committee's pipeline, in the order an application travels. */
+export const ADMISSION_STATUSES = [
+  "new",
+  "shortlisted",
+  "interview_scheduled",
+  "selected",
+  "joined",
+  "waitlisted",
+  "rejected",
+] as const;
+
+export type AdmissionStatus = (typeof ADMISSION_STATUSES)[number];
+
+export const ADMISSION_STATUS_LABELS: Record<AdmissionStatus, string> = {
+  new: "New",
+  shortlisted: "Shortlisted",
+  interview_scheduled: "Interview scheduled",
+  selected: "Selected",
+  joined: "Joined the Home",
+  waitlisted: "Waitlisted",
+  rejected: "Not selected",
+};
+
+export type AdmissionApplication = {
+  id: string;
+  created_at: string;
+  full_name: string;
+  date_of_birth: string | null;
+  phone: string;
+  email: string | null;
+  address: string;
+  course_type: string;
+  course_name: string;
+  college_name: string;
+  year_of_study: string;
+  previous_marks: string;
+  family_income: string;
+  guardian_name: string;
+  guardian_occupation: string | null;
+  reason: string;
+  status: AdmissionStatus;
+  interview_date: string | null;
+  committee_remarks: string | null;
+  converted_profile_id: string | null;
+};
+
+/** Days until a deadline; negative once it has passed. */
+export function daysUntil(date: string): number {
+  const then = new Date(date + "T00:00:00").getTime();
+  const today = new Date(new Date().toLocaleDateString("en-CA") + "T00:00:00").getTime();
+  return Math.round((then - today) / 86400000);
+}
+
 export type RegisterSlug = "donated" | "store" | "veg" | "office";
 
 export type Register = {

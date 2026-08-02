@@ -14,6 +14,16 @@ export type SessionInfo = {
   posts: Post[];
   isAdmin: boolean;
   canPostAnnouncements: boolean;
+  /** Scholarship Section Manager (or admin). */
+  canManageScholarships: boolean;
+  /** Committee, Steward or admin — the admissions pipeline. */
+  canReviewAdmissions: boolean;
+  /**
+   * True for a committee member who is not part of the Home itself.
+   * They see the admissions module and nothing else — the database
+   * enforces it, this flag only keeps the menus honest.
+   */
+  isCommitteeOnly: boolean;
 };
 
 /**
@@ -59,5 +69,8 @@ export async function getSessionInfo(): Promise<SessionInfo | null> {
     posts,
     isAdmin,
     canPostAnnouncements: isAdmin || posts.includes("steward"),
+    canManageScholarships: isAdmin || posts.includes("scholarship_manager"),
+    canReviewAdmissions: isAdmin || posts.includes("committee") || posts.includes("steward"),
+    isCommitteeOnly: !isAdmin && profile?.status === "committee",
   };
 }
