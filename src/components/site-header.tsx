@@ -13,6 +13,7 @@ const nav = [
   { href: "/gallery", label: "Gallery" },
   { href: "/news", label: "News" },
   { href: "/contact", label: "Contact" },
+  { href: "/login", label: "Members" },
 ];
 
 export function SiteHeader() {

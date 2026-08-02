@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getSessionInfo } from "@/lib/auth";
 import { getServerSupabase } from "@/lib/supabase-server";
 import { Eyebrow } from "@/components/blocks";
+import { AccessRequests, type AccessRequestRow } from "@/components/access-requests";
 import {
   POST_LABELS,
   academicYear,
@@ -38,6 +39,22 @@ export default async function MembersPage() {
     .eq("active", true);
   const assignments = (assignmentsData ?? []) as PostAssignment[];
 
+  // Pending access requests — visible to Steward, Collector and admin
+  // (RLS returns nothing for anyone else).
+  const canReview =
+    session.isAdmin ||
+    session.posts.includes("steward") ||
+    session.posts.includes("collector");
+  let pendingRequests: AccessRequestRow[] = [];
+  if (canReview) {
+    const { data } = await supabase
+      .from("access_requests")
+      .select("id, full_name, email, phone, relation, message, created_at")
+      .eq("status", "pending")
+      .order("created_at");
+    pendingRequests = (data ?? []) as AccessRequestRow[];
+  }
+
   const year = academicYear();
   const postsFor = (profileId: string) =>
     assignments
@@ -72,6 +89,20 @@ export default async function MembersPage() {
       </section>
 
       <section className="container-page py-12 sm:py-16">
+        {canReview && pendingRequests.length > 0 && (
+          <div className="mb-12">
+            <Eyebrow>Access requests · {pendingRequests.length} waiting</Eyebrow>
+            <p className="field-hint mb-4 mt-2">
+              People asking for a members&rsquo; login. Approving creates their
+              profile; the admin then sends the email invitation from the
+              Supabase dashboard.
+            </p>
+            <AccessRequests
+              requests={pendingRequests}
+              reviewerProfileId={session.profile?.id ?? null}
+            />
+          </div>
+        )}
         {profiles.length === 0 ? (
           <p className="mx-auto max-w-prose2 leading-relaxed text-ink-soft">
             No members yet.
