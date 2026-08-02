@@ -24,7 +24,7 @@ export function SiteHeader() {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-night-line bg-night/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-night-line bg-night/95 backdrop-blur print:hidden">
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Link href="/" className="group flex min-w-0 items-center gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-ochre/50 bg-night-soft text-ochre">

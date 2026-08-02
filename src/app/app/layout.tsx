@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSessionInfo } from "@/lib/auth";
 import { AppNav } from "@/components/app-nav";
 
 export const metadata: Metadata = {
@@ -12,10 +13,14 @@ export const metadata: Metadata = {
  * page then checks its own permissions, and Row Level Security in
  * the database is the final word.
  */
-export default function AppLayout({ children }: { children: React.ReactNode }) {
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const session = await getSessionInfo();
   return (
     <>
-      <AppNav />
+      <AppNav
+        canReviewAdmissions={session?.canReviewAdmissions ?? false}
+        isCommitteeOnly={session?.isCommitteeOnly ?? false}
+      />
       {children}
     </>
   );

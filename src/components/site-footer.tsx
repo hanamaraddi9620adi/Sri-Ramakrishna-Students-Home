@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-night-line bg-night text-moon">
+    <footer className="border-t border-night-line bg-night text-moon print:hidden">
       <div className="container-page grid gap-10 py-14 md:grid-cols-3">
         <div className="max-w-xs">
           <p className="font-display text-lg">{site.name}</p>

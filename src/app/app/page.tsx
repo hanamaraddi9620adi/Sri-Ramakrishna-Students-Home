@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getSessionInfo } from "@/lib/auth";
 import { getServerSupabase } from "@/lib/supabase-server";
 import { DayOrder, Eyebrow, HeroBackdrop } from "@/components/blocks";
@@ -7,11 +8,13 @@ import { fetchAssignments, type AssignmentRow } from "@/lib/turns";
 import {
   POST_LABELS,
   academicYear,
+  daysUntil,
   isLowStock,
   turnDate,
   type Announcement,
   type Register,
   type RegisterItem,
+  type ScholarshipScheme,
 } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +35,12 @@ export default async function DashboardPage() {
     );
   }
 
+  // A committee member is not a resident: the dashboard would be a
+  // page of empty boxes. Send them straight to their one module.
+  if (session.isCommitteeOnly) {
+    redirect("/app/admissions");
+  }
+
   const { profile, assignments, canPostAnnouncements, isAdmin } = session;
   const year = academicYear();
   const myPostsThisYear = assignments.filter(
@@ -44,10 +53,12 @@ export default async function DashboardPage() {
   // Low-stock alerts, only for registers this person keeps (admin: all).
   let lowStock: { register: Register; item: RegisterItem }[] = [];
   let keepsARegister = false;
+  let deadlines: ScholarshipScheme[] = [];
+  let pendingAdmissions = 0;
   const supabase = getServerSupabase();
   if (supabase) {
     const today = turnDate();
-    const [annRes, turns, registersRes, itemsRes] = await Promise.all([
+    const [annRes, turns, registersRes, itemsRes, schemesRes, admissionsRes] = await Promise.all([
       supabase
         .from("announcements")
         .select("*")
@@ -57,9 +68,25 @@ export default async function DashboardPage() {
       fetchAssignments(supabase, today, today),
       supabase.from("registers").select("*"),
       supabase.from("register_items").select("*").not("low_stock_at", "is", null),
+      supabase
+        .from("scholarship_schemes")
+        .select("*")
+        .eq("active", true)
+        .not("deadline", "is", null)
+        .gte("deadline", today)
+        .order("deadline")
+        .limit(4),
+      session.canReviewAdmissions
+        ? supabase
+            .from("admission_applications")
+            .select("id", { count: "exact", head: true })
+            .in("status", ["new", "shortlisted", "interview_scheduled"])
+        : Promise.resolve({ count: 0 }),
     ]);
     latest = (annRes.data ?? []) as Announcement[];
     todaysTurns = turns;
+    deadlines = (schemesRes.data ?? []) as ScholarshipScheme[];
+    pendingAdmissions = (admissionsRes as { count: number | null }).count ?? 0;
 
     const registers = (registersRes.data ?? []) as Register[];
     const myRegisters = registers.filter(
@@ -237,14 +264,57 @@ export default async function DashboardPage() {
               )}
             </div>
           )}
-          {/* Coming in Phase 6 — clearly marked placeholder */}
-          <div className="rounded-lg border border-dashed border-line bg-paper-shade/60 p-6">
-            <Eyebrow>Scholarship deadlines</Eyebrow>
-            <p className="mt-3 leading-relaxed text-ink-soft">
-              Upcoming scholarship deadlines appear here in Phase 6, kept by the
-              Scholarship Section Manager.
-            </p>
+          {/* Scholarship deadlines — live since Phase 6 */}
+          <div className="rounded-lg border border-line bg-paper-panel p-6">
+            <div className="flex items-center justify-between gap-4">
+              <Eyebrow>Scholarship deadlines</Eyebrow>
+              <Link href="/app/scholarships" className="label text-ochre-text hover:underline">
+                All schemes
+              </Link>
+            </div>
+            {deadlines.length > 0 ? (
+              <ul className="mt-4 space-y-2">
+                {deadlines.map((s) => {
+                  const days = daysUntil(s.deadline!);
+                  return (
+                    <li key={s.id} className="font-ui text-sm">
+                      <span className="text-ink">{s.name}</span>
+                      <span
+                        className={`ml-2 font-semibold ${
+                          days <= 7 ? "text-kumkum" : "text-ochre-text"
+                        }`}
+                      >
+                        {days === 0 ? "today" : days === 1 ? "1 day" : `${days} days`}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="mt-4 leading-relaxed text-ink-soft">
+                No scholarship deadlines ahead.
+              </p>
+            )}
           </div>
+
+          {/* Applications waiting — only for those who review them */}
+          {session.canReviewAdmissions && (
+            <div className="rounded-lg border border-line bg-paper-panel p-6">
+              <div className="flex items-center justify-between gap-4">
+                <Eyebrow>Admissions</Eyebrow>
+                <Link href="/app/admissions" className="label text-ochre-text hover:underline">
+                  The pipeline
+                </Link>
+              </div>
+              <p className="mt-4 leading-relaxed text-ink-soft">
+                {pendingAdmissions === 0
+                  ? "No applications are waiting on the committee."
+                  : `${pendingAdmissions} ${
+                      pendingAdmissions === 1 ? "application is" : "applications are"
+                    } waiting on the committee.`}
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </>

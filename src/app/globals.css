@@ -72,6 +72,31 @@
   }
 }
 
+/* Paper: the committee prints applications and reads them offline. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+  }
+
+  /* Never split an applicant across two sheets */
+  li,
+  article {
+    break-inside: avoid;
+  }
+
+  /* Spell out link targets? No — these are internal app links and the
+     URLs would only clutter the page the committee is reading. */
+  a[href]::after {
+    content: none;
+  }
+}
+
 @layer components {
   /* Form fields — shared by application and enquiry forms */
   .field-label {
