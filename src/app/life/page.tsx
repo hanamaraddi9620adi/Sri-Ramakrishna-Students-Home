@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { courses, posts, site } from "@/content/site";
 import { Reveal } from "@/components/motion";
-import { DayOrder, Eyebrow, PhotoSlot } from "@/components/blocks";
+import { DayOrder, Eyebrow, HeroBackdrop, PhotoSlot } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "Life at the Home",
@@ -12,7 +12,8 @@ export default function LifePage() {
   return (
     <>
       {/* ── Opening: the bell ─────────────────────────────────────── */}
-      <section className="bg-night text-moon">
+      <section className="relative isolate overflow-hidden bg-night text-moon">
+        <HeroBackdrop src="/photos/home16.jpg" position="center" />
         <div className="container-page py-16 sm:py-20">
           <div className="max-w-3xl">
             <Eyebrow dark>Life at the Home</Eyebrow>

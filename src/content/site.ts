@@ -16,11 +16,14 @@ export const site = {
   tagline: "A free home for deserving students, since 1919.",
   description:
     "Sri Ramakrishna Students Home, Bengaluru, has given free boarding and lodging to meritorious students from economically weaker families since 1919 — run day to day by the students themselves.",
-  /** [EDIT] set your deployed URL once you have it, e.g. https://srkstudentshome.vercel.app */
-  url: "https://example.vercel.app",
+  /** The live site. Change this if a real domain is ever sponsored. */
+  url: "https://sri-ramakrishna-students-home.vercel.app",
   contact: {
-    /** [EDIT] full postal address of the Home */
-    addressLines: ["[EDIT] Street address", "Bengaluru, Karnataka — [PIN]"],
+    addressLines: [
+      "67, Jain Temple Street, Sajjain Rao Circle",
+      "V. V. Puram, Basavanagudi",
+      "Bengaluru, Karnataka 560004",
+    ],
     /** [EDIT] office phone */
     phone: "[EDIT phone]",
     /** [EDIT] official email */
@@ -193,22 +196,107 @@ export const donate = {
     "[EDIT] Add the management's official line on donation receipts / 80G exemption here.",
 };
 
-/** Gallery albums. Add images to /public/gallery/<album-folder>/ and list them here. */
+/**
+ * The Home's own photographs.
+ *
+ * To add more: drop the originals into HomePics/ and run
+ *   node scripts/optimise-photos.mjs
+ * which writes web-sized copies into public/photos/. Then list the
+ * new file here with an honest `alt` description (screen readers and
+ * search engines read it) and the album it belongs to.
+ */
+export const photos = {
+  /** The wide front-gate photograph behind the home page hero. */
+  hero: {
+    src: "/photos/home6.jpg",
+    alt: "The front of Sri Ramakrishna Students Home, its gate open under the tiled porch, with tall trees on either side.",
+  },
+  /** Shown beside the Home's story on the front page. */
+  entrance: {
+    src: "/photos/home7.jpg",
+    alt: "The entrance porch of the Home with a rangoli drawn on the floor, under the board reading Sri Ramakrishna Students Home, Estd 1919.",
+  },
+} as const;
+
 export const galleryAlbums = [
   {
     title: "The Home",
-    description: "The building, the prayer hall, the dining hall and the rooms.",
-    photos: [] as { src: string; alt: string }[],
+    description: "The building on Jain Temple Street, its gate and its verandas.",
+    photos: [
+      {
+        src: "/photos/home6.jpg",
+        alt: "The white front of the Home behind its compound wall, the gate closed, trees rising above the roof.",
+      },
+      {
+        src: "/photos/home11.jpg",
+        alt: "The Home seen from the street, its golden gate shut, pine trees in front of the three storeys.",
+      },
+      {
+        src: "/photos/home2.jpg",
+        alt: "The Home from the side of the road, with residents standing at the open gate.",
+      },
+      {
+        src: "/photos/home7.jpg",
+        alt: "The entrance porch with a rangoli on the floor and the founding year 1919 on the wall.",
+      },
+      {
+        src: "/photos/home9.jpg",
+        alt: "The wooden gates of the Home standing open beneath the centenary year board of 2018–2019.",
+      },
+      {
+        src: "/photos/home8.jpg",
+        alt: "The lit entrance of the Home at night, residents standing in the doorway.",
+      },
+    ],
   },
   {
-    title: "Daily life",
-    description: "Prayers, meals, study hours and the day's turns.",
-    photos: [] as { src: string; alt: string }[],
+    title: "Inside the Home",
+    description: "The courtyard, the staircases and the blocks the residents live in.",
+    photos: [
+      {
+        src: "/photos/home1.jpg",
+        alt: "The inner courtyard, with two staircases meeting symmetrically above the doorway.",
+      },
+      {
+        src: "/photos/home13.jpg",
+        alt: "Sunlight falling across the courtyard staircase of the Home.",
+      },
+      {
+        src: "/photos/home12.jpg",
+        alt: "The courtyard looking towards the prayer hall on the ground floor.",
+      },
+      {
+        src: "/photos/home5.jpg",
+        alt: "The Centenary Block of 2018, seen from the courtyard below.",
+      },
+      {
+        src: "/photos/home10.jpg",
+        alt: "The Centenary Block from the open courtyard, its rooms rising on three sides.",
+      },
+      {
+        src: "/photos/home14.jpg",
+        alt: "The courtyard after rain, the blocks and their memorial boards on every floor.",
+      },
+      {
+        src: "/photos/home16.jpg",
+        alt: "Residents crossing the courtyard in the evening, seen from an upper floor.",
+      },
+    ],
   },
   {
-    title: "Events & festivals",
-    description: "Celebrations, anniversaries and gatherings through the year.",
-    photos: [] as { src: string; alt: string }[],
+    title: "Centenary & celebrations",
+    description:
+      "A hundred years of the Home, marked in 2018–19, and the gatherings of every year.",
+    photos: [
+      {
+        src: "/photos/home4.jpg",
+        alt: "The courtyard set for the centenary celebration, with a decorated stage and rows of covered chairs.",
+      },
+      {
+        src: "/photos/home19.jpg",
+        alt: "Well-wishers at the decorated entrance of the Home during the centenary celebrations.",
+      },
+    ],
   },
 ];
 

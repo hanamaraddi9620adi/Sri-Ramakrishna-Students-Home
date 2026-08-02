@@ -7,3 +7,7 @@ out
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+
+# Original camera photographs — the web-sized copies in public/photos
+# are what the site serves. Keep the originals safe elsewhere too.
+HomePics/

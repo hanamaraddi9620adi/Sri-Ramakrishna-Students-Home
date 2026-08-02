@@ -9,6 +9,7 @@ const items = [
   { href: "/app/registers", label: "Registers" },
   { href: "/app/members", label: "Members" },
   { href: "/app/announcements", label: "Announcements" },
+  { href: "/app/gallery", label: "Gallery" },
 ];
 
 /** Sub-navigation of the members' area, below the public header. */

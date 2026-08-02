@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { donate, site } from "@/content/site";
 import { Reveal } from "@/components/motion";
-import { Eyebrow, PhotoSlot } from "@/components/blocks";
+import { Eyebrow, HeroBackdrop, PhotoSlot } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "Donate",
@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 export default function DonatePage() {
   return (
     <>
-      <section className="bg-night text-moon">
+      <section className="relative isolate overflow-hidden bg-night text-moon">
+        <HeroBackdrop src="/photos/home19.jpg" position="center" />
         <div className="container-page max-w-4xl py-16 sm:py-20">
           <Eyebrow dark>For well-wishers</Eyebrow>
           <h1 className="mt-5 font-display text-4xl leading-[1.12] text-balance sm:text-5xl">

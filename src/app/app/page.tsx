@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getSessionInfo } from "@/lib/auth";
 import { getServerSupabase } from "@/lib/supabase-server";
-import { DayOrder, Eyebrow } from "@/components/blocks";
+import { DayOrder, Eyebrow, HeroBackdrop } from "@/components/blocks";
 import { TurnDoneButton } from "@/components/turn-done-button";
 import { fetchAssignments, type AssignmentRow } from "@/lib/turns";
 import {
@@ -77,7 +77,8 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <section className="bg-night text-moon">
+      <section className="relative isolate overflow-hidden bg-night text-moon">
+        <HeroBackdrop src="/photos/home13.jpg" position="center" />
         <div className="container-page py-12 sm:py-16">
           <Eyebrow dark>Members&rsquo; area · {year}</Eyebrow>
           <h1 className="mt-4 font-display text-3xl leading-[1.15] text-balance sm:text-4xl">

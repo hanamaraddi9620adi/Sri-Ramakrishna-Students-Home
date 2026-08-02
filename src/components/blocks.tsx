@@ -1,4 +1,32 @@
+import Image from "next/image";
 import { dayOrder } from "@/content/site";
+
+/**
+ * A photograph of the Home sitting quietly behind a night-blue page
+ * hero. Purely decorative — the heading is the content, so the image
+ * carries an empty alt and is hidden from screen readers.
+ *
+ * Drop it as the first child of a `relative isolate overflow-hidden`
+ * night section.
+ */
+export function HeroBackdrop({
+  src,
+  position = "center",
+}: {
+  src: string;
+  /** Which part of the photograph to keep when it is cropped. */
+  position?: "top" | "center" | "bottom";
+}) {
+  const objectPosition =
+    position === "top" ? "object-top" : position === "bottom" ? "object-bottom" : "object-center";
+  return (
+    <div aria-hidden="true" className="absolute inset-0 -z-10">
+      <Image src={src} alt="" fill sizes="100vw" className={`object-cover ${objectPosition}`} />
+      <div className="absolute inset-0 bg-night/85" />
+      <div className="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-night/80" />
+    </div>
+  );
+}
 
 /** Section eyebrow: kumkum dot + small Plex label. */
 export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {

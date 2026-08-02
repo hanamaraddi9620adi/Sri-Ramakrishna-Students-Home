@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site, timeline, values } from "@/content/site";
 import { Reveal } from "@/components/motion";
-import { Eyebrow, PhotoSlot } from "@/components/blocks";
+import { Eyebrow, HeroBackdrop, PhotoSlot } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "About & History",
@@ -12,7 +12,8 @@ export default function AboutPage() {
   return (
     <>
       {/* ── Opening ───────────────────────────────────────────────── */}
-      <section className="bg-night text-moon">
+      <section className="relative isolate overflow-hidden bg-night text-moon">
+        <HeroBackdrop src="/photos/home9.jpg" position="top" />
         <div className="container-page max-w-4xl py-16 sm:py-20">
           <Eyebrow dark>About the Home</Eyebrow>
           <h1 className="mt-5 font-display text-4xl leading-[1.12] text-balance sm:text-5xl">

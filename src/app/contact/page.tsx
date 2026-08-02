@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { Reveal } from "@/components/motion";
-import { Eyebrow } from "@/components/blocks";
+import { Eyebrow, HeroBackdrop } from "@/components/blocks";
 import { EnquiryForm } from "@/components/enquiry-form";
 
 export const metadata: Metadata = {
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-night text-moon">
+      <section className="relative isolate overflow-hidden bg-night text-moon">
+        <HeroBackdrop src="/photos/home11.jpg" position="center" />
         <div className="container-page max-w-4xl py-16 sm:py-20">
           <Eyebrow dark>Contact</Eyebrow>
           <h1 className="mt-5 font-display text-4xl leading-[1.12] text-balance sm:text-5xl">
@@ -44,6 +45,19 @@ export default function ContactPage() {
                 <dd className="font-ui text-sm text-ink">{site.contact.email}</dd>
               </div>
             </dl>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                `${site.name}, ${site.contact.addressLines.join(", ")}`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-6 inline-flex items-center gap-2 rounded-md border border-line px-4 py-2.5 font-ui text-sm font-medium text-ink-soft transition-colors hover:border-ochre hover:text-ink"
+            >
+              Find us on the map
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+                ↗
+              </span>
+            </a>
             <p className="mt-6 font-ui text-xs leading-relaxed text-ink-soft">
               Visiting? Mornings after 8:00 and evenings after 7:45 find the residents
               free — the hours between belong to prayer, college and the day&rsquo;s

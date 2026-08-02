@@ -1,23 +1,43 @@
+import Image from "next/image";
 import Link from "next/link";
-import { site, stats, values } from "@/content/site";
+import { photos, site, stats, values } from "@/content/site";
 import { Counter, Reveal } from "@/components/motion";
-import { DayOrder, Eyebrow, PhotoSlot } from "@/components/blocks";
+import { ParallaxPhoto } from "@/components/photo-motion";
+import { DayOrder, Eyebrow } from "@/components/blocks";
 
 export default function HomePage() {
   return (
     <>
-      {/* ── Hero: pre-dawn, before the first bell ─────────────────── */}
-      <section className="bg-night text-moon">
-        <div className="container-page grid gap-12 pb-12 pt-16 sm:pt-20 lg:grid-cols-[1.15fr,0.85fr] lg:gap-16">
+      {/* ── Hero: the Home itself, behind the pre-dawn night ──────── */}
+      <section className="relative isolate overflow-hidden bg-night text-moon">
+        {/* The photograph, drifting slowly as the page scrolls */}
+        <div className="absolute inset-0 -z-10">
+          <ParallaxPhoto
+            src={photos.hero.src}
+            alt={photos.hero.alt}
+            className="absolute inset-0"
+          />
+          {/* Night wash: keeps the type readable over any photograph */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-night via-night/95 to-night/70 lg:to-night/40"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-night via-night/20 to-night/60"
+          />
+        </div>
+
+        <div className="container-page pb-12 pt-20 sm:pt-28 lg:pt-32">
           <div className="max-w-2xl animate-rise">
             <Eyebrow dark>
               {site.city} · Established {site.founded} · Non-profit
             </Eyebrow>
-            <h1 className="mt-5 font-display text-4xl leading-[1.12] text-balance sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-5 font-display text-4xl leading-[1.12] text-balance drop-shadow-sm sm:text-5xl lg:text-[3.4rem]">
               A <em className="text-ochre not-italic">free</em> home for deserving
               students, since {site.founded}.
             </h1>
-            <p className="mt-6 max-w-prose2 text-lg font-light leading-relaxed text-moon/85">
+            <p className="mt-6 max-w-prose2 text-lg font-light leading-relaxed text-moon/90">
               Before India&rsquo;s independence, this Home opened its doors in Bengaluru
               with one promise: a meritorious student should never lose their education
               because their family cannot afford the city. More than a century later,
@@ -27,31 +47,26 @@ export default function HomePage() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href="/about"
-                className="rounded-md bg-ochre px-6 py-3 font-ui text-sm font-semibold text-night transition-colors hover:bg-[#e9a640]"
+                className="rounded-md bg-ochre px-6 py-3 font-ui text-sm font-semibold text-night shadow-lg shadow-black/20 transition-all hover:bg-[#e9a640] hover:shadow-xl"
               >
                 Our story since {site.founded}
               </Link>
               <Link
                 href="/admissions"
-                className="rounded-md border border-night-line px-6 py-3 font-ui text-sm font-semibold text-moon transition-colors hover:border-ochre/60 hover:text-ochre"
+                className="rounded-md border border-moon/25 bg-night/40 px-6 py-3 font-ui text-sm font-semibold text-moon backdrop-blur-sm transition-colors hover:border-ochre/60 hover:text-ochre"
               >
                 Seek admission
               </Link>
             </div>
           </div>
-
-          <div className="animate-rise self-end [animation-delay:150ms]">
-            <PhotoSlot
-              caption="Photograph of the Home goes here — add your best exterior shot to /public and swap this slot."
-              className="border-night-line bg-night-soft/40 shadow-2xl shadow-black/30"
-            />
-          </div>
         </div>
 
         {/* Signature: the Order of the Day */}
-        <div className="container-page pb-14">
+        <div className="container-page pb-14 pt-8">
           <Reveal delay={250}>
-            <DayOrder compact />
+            <div className="backdrop-blur-sm">
+              <DayOrder compact />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -78,6 +93,19 @@ export default function HomePage() {
             <h2 className="mt-4 font-display text-3xl leading-tight text-balance sm:text-4xl">
               Everyone here calls it the Home. Because that is what it is.
             </h2>
+            <figure className="group mt-8 overflow-hidden rounded-lg border border-line">
+              <Image
+                src={photos.entrance.src}
+                alt={photos.entrance.alt}
+                width={720}
+                height={1454}
+                sizes="(min-width: 1024px) 40vw, 90vw"
+                className="h-64 w-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-105 sm:h-80"
+              />
+              <figcaption className="border-t border-line bg-paper-panel px-4 py-2.5 font-ui text-xs text-ink-soft">
+                The entrance on Jain Temple Street, and the rangoli drawn at its door.
+              </figcaption>
+            </figure>
           </Reveal>
           <Reveal delay={120}>
             <div className="space-y-5 text-lg font-light leading-relaxed text-ink-soft">
